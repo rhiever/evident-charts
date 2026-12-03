@@ -85,7 +85,7 @@ LB-1: Wilke ch. 20; Urban; Muth 2018; Muth 2022 text; PSPI 2021; mechanism: Chan
 LB-2: Leo 2019, Mistakes, we've drawn a few, The Economist on Medium https://medium.economist.com/mistakes-weve-drawn-a-few-8cdd8a42d368
 LB-3: Olson skill (adjustText with seed search).
 VL-1: Urban (omit y-axis labels and gridlines with data labels); Wilke ch. 6; Ajani 2022; Borkin et al. 2016 (redundancy helps); threshold (about 10-12 marks), the slide-table break, and anchoring axis-free dots: house call.
-VL-2: Muth 2018; Knaflic 2015, Storytelling with Data (book). Context values, change column, end-label values, and context columns only when needed: house call.
+VL-2: Muth 2018; Knaflic 2015, Storytelling with Data (book). Explicit labels for numerical title claims, context values, change column, end-label values, and context columns only when needed: house call.
 GR-1: Heer & Bostock 2010 (gridlines improved accuracy; alpha 0.2 safe; dense grids on small charts hurt); Bartram & Stone 2011, Whisper, don't scream, IEEE TVCG https://doi.org/10.1109/TVCG.2010.237 ; Wilke ch. 23; BBC.
 GR-2: BBC; Urban; Tufte 1983/2001, The Visual Display of Quantitative Information (book); Wilke ch. 23.
 GR-3: Wilke ch. 6.
