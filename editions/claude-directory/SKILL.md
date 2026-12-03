@@ -54,7 +54,7 @@ Rule lines read `ID [tag] rule. Break: escape`. `[E]` experimental evidence: bre
 - Marks encode the title's measure by position on a common scale; lines only over ordered x (ENC-1, TIME-1).
 - Bars from zero; lines use a range that fits the data (zero only for ratio claims); no dual y-axes, 3D, inverted value axes, or rainbow colormaps (H1, H2, H3, H8, H5, C11).
 - One accent on gray when one element is the story; otherwise color meaningful groups; at most 4 hues (C2, C3).
-- Direct labels over legends (LB-1). Up to about 10-12 marks: value labels replace the value axis, never both; show the numbers the comparison needs; context columns only if needed (VL-1, VL-2).
+- Direct labels over legends (LB-1). Up to about 10-12 marks: value labels replace the value axis, never both; show the numbers the comparison needs; context columns only if needed (VL-1, VL-2). For each numerical title claim, label the value at its mark or in a callout, including any computed change or ratio. Otherwise rephrase the title.
 - Units on every tick or in the axis title; light value gridlines only; remove ink that carries no information; leave white space; text at least 12 px at display size (TI-7, GR-1, DC-1, TY-2).
 
 ## Files
