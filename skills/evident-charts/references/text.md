@@ -26,7 +26,7 @@ LB-3 [T] Each point label sits beside its own point, closer to it than to any ot
 ## Value labels
 
 VL-1 [P] Up to about 10-12 marks whose labels fit (a sorted bar chart, a few dots): value labels on the marks replace the value axis, its spine, and its gridlines. More marks: keep the value axis and label only the values VL-2 calls for. Never both. Axis-free dots and intervals keep a light zero or reference line as an anchor. Break: slide bars read as a table, each value quoted aloud, label every row that fits (presets.json `bar_rows`). check: value-labels-and-axis
-VL-2 [P] Show the numbers the requested comparison needs: the highlighted mark, the peak discussed, reference lines, context marks when their labels fit, and values in line end labels when the question compares series. Context (n, size) goes in the subtitle or one callout; a text column (`ev.columns`) only when the comparison needs a value per row.
+VL-2 [P] Label every numerical title claim at its mark or in a callout. If a derived value would clutter the chart, rephrase the title. Show the numbers the requested comparison needs: the highlighted mark, the peak discussed, reference lines, context marks when their labels fit, and values in line end labels when the question compares series. Context (n, size) goes in the subtitle or one callout; a text column (`ev.columns`) only when the comparison needs a value per row. check: unlabeled-title-percentage
 
 ## Gridlines and axes
 

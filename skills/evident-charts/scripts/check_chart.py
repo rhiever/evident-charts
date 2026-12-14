@@ -187,6 +187,7 @@ SOURCE_RE = re.compile(
     r"\bsources?\s*:|(^\s*|[|\u00b7\u2022]\s*)(sources?\b|data\s*:)",
     re.IGNORECASE | re.MULTILINE,
 )
+TITLE_PERCENT_RE = re.compile(r"(?<![\w.,])(\d+(?:\.\d+)?)\s*(?:%|percent\b)", re.I)
 # cumulative-as-rate: a series that only rises (a running total) under a label that promises a rate or share; only a
 # warn on a share or % axis, since a share can truly only grow.
 RATE_RE = re.compile(r"%|\b(rates?|share|per|percent(age)?)\b", re.IGNORECASE)
@@ -327,6 +328,10 @@ CHECKS = {
         "Missing title (suptitle, figure text, or ax.set_title; similar titles on several panels "
         "are panel titles), or a descriptive 'X by Y' title instead of a takeaway (a short "
         "kicker over a larger hero number passes).",
+    ),
+    "unlabeled-title-percentage": (
+        "warn",
+        "A percentage in the main title has no matching percentage in chart labels or callouts.",
     ),
     "small-text": ("warn", "Text renders below the destination's minimum pixel size."),
     "tick-crowding": (
@@ -1939,6 +1944,29 @@ def check_default_title(c: Ctx):
             "title describes the chart instead of the takeaway",
             "Rewrite the title as the finding, e.g. 'Sales doubled after the 2020 launch'.",
         )
+
+
+def check_title_percentages(c: Ctx):
+    main = main_title(c)
+    if main is None:
+        return
+    claims = TITLE_PERCENT_RE.findall(main.label)
+    if not claims:
+        return
+    labeled = {
+        float(value)
+        for r in c.texts
+        if r is not main and r.kind in ("annotation", "text", "figtext")
+        for value in TITLE_PERCENT_RE.findall(r.label)
+    }
+    for value in dict.fromkeys(claims):
+        if float(value) not in labeled:
+            c.add(
+                "unlabeled-title-percentage",
+                c.where(main.ax),
+                f"{value}% appears in the title without a matching percentage label",
+                "Label the percentage at its mark or in a callout, or rephrase the title.",
+            )
 
 
 def check_title_too_long(c: Ctx):
@@ -4077,6 +4105,7 @@ CHECK_FUNCS = [
     check_legend,
     check_missing_axis_label,
     check_default_title,
+    check_title_percentages,
     check_small_text,
     check_tick_crowding,
     check_too_many_series,

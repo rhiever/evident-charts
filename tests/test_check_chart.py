@@ -119,6 +119,16 @@ def test_text_straddling_a_bar_edge_or_two_bars_fails_inside_labels_pass():
     ]
 
 
+def test_title_percentage_needs_a_visible_label_even_when_endpoints_are_labeled():
+    result = lint("title_percentage.py")
+    assert result["figures"] == 2
+    hits = [
+        f for f in result["findings"] if f["check"] == "unlabeled-title-percentage"
+    ]
+    assert [(f["where"], f["severity"]) for f in hits] == [("fig0/figure", "warn")]
+    assert "25%" in hits[0]["detail"]
+
+
 def test_short_kicker_over_a_hero_number_is_not_a_default_title():
     assert "default-title" not in checks(lint("hero_kicker.py"))
 
